@@ -1,0 +1,30 @@
+source_table,columns_count,primary_key,source_foreign_keys,seed_row_count,owner_app,destination_db,destination_table,cross_app_fks_removed,snapshot_transformation
+roles,5,id,None,4,Users,users_db,roles,None,Keep local to users_db
+users,10,id,role_id->roles.id,3,Users,users_db,users,None,Keep local to users_db; other apps use local identity/snapshots
+user_preferences,7,id,user_id->users.id,3,Users,users_db,user_preferences,None,Keep language & account prefs in users_db
+password_reset_tokens,6,id,user_id->users.id,0,Users,users_db,password_reset_tokens,None,Keep reset tokens only in users_db
+categories,8,id,None,5,Recipes,recipes_db,recipe_categories,None,Owned by recipes_db; renamed to recipe_categories
+ingredients,18,id,None,20,Recipes,recipes_db,ingredients,None,Owned by recipes_db; other apps store local ingredient snapshots
+recipes,22,id,category_id->categories.id; author_id->users.id,6,Recipes,recipes_db,recipes,author_id -> users.id,Remove FK to users; add author_name/author_ref snapshot
+recipe_ingredients,10,id,recipe_id->recipes.id; ingredient_id->ingredients.id,44,Recipes,recipes_db,recipe_ingredients,None,"Both FKs (recipe_id, ingredient_id) local to recipes_db"
+favorites,4,id,user_id->users.id; recipe_id->recipes.id,2,Recipes,recipes_db,favorites,user_id -> users.id,Remove FK to users; store local user_ref/session_key
+reviews,7,id,recipe_id->recipes.id; user_id->users.id,3,Recipes,recipes_db,reviews,user_id -> users.id,Remove FK to users; store reviewer_name/user_ref snapshot
+allergens,7,id,None,6,Recipes,recipes_db,allergens,None,Owned by recipes_db
+ingredient_allergens,2,id,ingredient_id->ingredients.id; allergen_id->allergens.id,6,Recipes,recipes_db,ingredient_allergens,None,Both FKs local to recipes_db
+producers,11,id,user_id->users.id,3,Products,products_db,producers,user_id -> users.id,Remove FK to users; store producer_email/account_ref locally
+local_products,13,id,producer_id->producers.id,6,Products,products_db,local_products,None,producer_id FK remains local to products_db
+seasonal_products,10,id,recommended_recipe_id->recipes.id,5,Products,products_db,seasonal_products,recommended_recipe_id -> recipes.id,Remove FK to recipes; store recommended_recipe_title/summary snapshot
+meal_plans,8,id,user_id->users.id,1,Meal_Planner,meal_planner_db,meal_plans,user_id -> users.id,Remove FK to users; store local owner_ref/owner_name
+meal_plan_items,9,id,meal_plan_id->meal_plans.id; recipe_id->recipes.id,6,Meal_Planner,meal_planner_db,meal_plan_items,recipe_id -> recipes.id,"Remove FK to recipes; store recipe_snapshot_json (title, calories, ingredients)"
+user_inventory,11,id,user_id->users.id; ingredient_id->ingredients.id,6,Inventory,inventory_db,inventory_items,user_id -> users.id; ingredient_id -> ingredients.id,"Remove both FKs; store owner_ref + ingredient_snapshot (name, unit, calories)"
+waste_offers,18,id,merchant_user_id->users.id,5,Anti_Gaspillage,waste_db,waste_offers,merchant_user_id -> users.id,"Remove FK to users; store merchant_name, merchant_contact locally"
+waste_reservations,9,id,offer_id->waste_offers.id; user_id->users.id,0,Anti_Gaspillage,waste_db,waste_reservations,user_id -> users.id,Remove FK to users; offer_id FK stays local; store customer_name/email
+notifications,8,id,user_id->users.id,3,Users,users_db,notifications,None,Keep account notifications in users_db; waste/other apps use local alerts
+shopping_lists,7,id,user_id->users.id; meal_plan_id->meal_plans.id,0,Meal_Planner,meal_planner_db,shopping_lists,user_id -> users.id,Remove FK to users; meal_plan_id FK stays local
+shopping_list_items,11,id,shopping_list_id->shopping_lists.id; ingredient_id->ingredients.id,0,Meal_Planner,meal_planner_db,shopping_list_items,ingredient_id -> ingredients.id,"Remove FK to ingredients; store item_name, unit, category locally"
+challenges,14,id,None,4,Anti_Gaspillage,waste_db,challenges,None,Owned by waste_db
+user_challenges,9,id,user_id->users.id; challenge_id->challenges.id,3,Anti_Gaspillage,waste_db,user_challenges,user_id -> users.id,Remove FK to users; challenge_id FK stays local; store participant_ref
+ai_conversations,6,id,user_id->users.id,0,Chatbot_Nour,chatbot_db,ai_conversations,user_id -> users.id,Remove FK to users; use session_id + optional local user_ref
+ai_messages,7,id,conversation_id->ai_conversations.id,0,Chatbot_Nour,chatbot_db,ai_messages,None,conversation_id FK remains local to chatbot_db
+reports,10,id,reporter_user_id->users.id; resolved_by->users.id,0,Users,users_db,reports,Logical target_type/target_id,"Store target_type, target_id, target_label as non-FK metadata"
+audit_logs,8,id,user_id->users.id,0,Users,users_db,audit_logs,None (user_id local),Keep audit_logs in users_db

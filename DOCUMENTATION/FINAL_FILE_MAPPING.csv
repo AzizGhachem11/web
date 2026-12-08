@@ -1,0 +1,168 @@
+original_path,file_type,purpose,primary_owner,action,dependencies,migration_notes
+wb/.env.example,config,Root .env.example config,All_Apps,COPY_LOCAL,None,Adapt per app with app-specific DB_NAME and secrets excluded
+wb/.gitignore,config,Root .gitignore config,All_Apps,COPY_LOCAL,None,Adapt per app with app-specific DB_NAME and secrets excluded
+wb/.htaccess,config,Root .htaccess config,All_Apps,COPY_LOCAL,None,Adapt per app with app-specific DB_NAME and secrets excluded
+wb/404.php,php_entrypoint,Not found error page,Shared_Static,COPY_LOCAL,"includes/*, views/FrontOffice/404.php",Copy locally to each app
+wb/MULTILINGUAL_AUDIT_REPORT.md,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Reference only; each app gets its own README.md
+wb/README.md,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Reference only; each app gets its own README.md
+wb/about.php,php_entrypoint,About page,Shared_Static,COPY_LOCAL,"includes/*, views/FrontOffice/about.php",Copy locally if app needs informational page
+wb/admin.php,php_entrypoint,Admin panel,SPLIT (Users/Recipes/Products/Anti_Gaspillage),SPLIT,"includes/*, views/BackOffice/admin.php",Split admin tabs by owning app
+wb/ai-assistant.php,php_entrypoint,Chatbot Nour page,Chatbot_Nour,MOVE,"includes/*, views/FrontOffice/ai-assistant.php",Primary entry for Chatbot_Nour app
+wb/api/.htaccess,config,API .htaccess rules,All_Apps,COPY_LOCAL,None,Copy to each app
+wb/api/admin/catalog.php,php_api,Admin catalog CRUD (local_products & waste_offers),SPLIT (Products / Anti_Gaspillage),SPLIT,"local_products, waste_offers",Split local_products to Products and waste_offers to Anti_Gaspillage
+wb/api/admin/metrics.php,php_api,Admin cross-module metrics,SPLIT (All relevant apps),SPLIT,"users, audit_logs, recipes, ingredients, reviews, local_products, waste_offers, waste_reservations",Split metrics per owning app; no central cross-app dashboard
+wb/api/admin/moderation.php,php_api,Admin report moderation,Users,REWRITE,"reports, users, recipes, reviews",Users owns reports; remove direct queries to recipes/reviews tables
+wb/api/admin/users.php,php_api,Admin user management API,Users,MOVE,"Auth, Database, users, roles",Owned by Users
+wb/api/ai/conversations.php,php_api,AI conversations history API,Chatbot_Nour,MOVE,"ai_conversations, ai_messages",Move to Chatbot_Nour
+wb/api/auth/change-password.php,php_api,Authentication endpoint,Users,MOVE,"Auth, Response, users/roles/user_preferences/password_reset_tokens",Owned by Users; other apps use local session/auth if needed
+wb/api/auth/forgot-password.php,php_api,Authentication endpoint,Users,MOVE,"Auth, Response, users/roles/user_preferences/password_reset_tokens",Owned by Users; other apps use local session/auth if needed
+wb/api/auth/login.php,php_api,Authentication endpoint,Users,MOVE,"Auth, Response, users/roles/user_preferences/password_reset_tokens",Owned by Users; other apps use local session/auth if needed
+wb/api/auth/logout.php,php_api,Authentication endpoint,Users,MOVE,"Auth, Response, users/roles/user_preferences/password_reset_tokens",Owned by Users; other apps use local session/auth if needed
+wb/api/auth/me.php,php_api,Authentication endpoint,Users,MOVE,"Auth, Response, users/roles/user_preferences/password_reset_tokens",Owned by Users; other apps use local session/auth if needed
+wb/api/auth/register.php,php_api,Authentication endpoint,Users,MOVE,"Auth, Response, users/roles/user_preferences/password_reset_tokens",Owned by Users; other apps use local session/auth if needed
+wb/api/auth/reset-password.php,php_api,Authentication endpoint,Users,MOVE,"Auth, Response, users/roles/user_preferences/password_reset_tokens",Owned by Users; other apps use local session/auth if needed
+wb/api/auth/update-profile.php,php_api,Authentication endpoint,Users,MOVE,"Auth, Response, users/roles/user_preferences/password_reset_tokens",Owned by Users; other apps use local session/auth if needed
+wb/api/bootstrap.php,php_api_bootstrap,"Shared API bootstrap (Env, DB, Session, Csrf, Auth, Nutrition)",All_Apps,SPLIT,"app/Core/*, app/Shared/Nutrition/*",Replace with app-local MVC bootstrap/config
+wb/api/categories/list.php,php_api,Recipes/ingredients/categories API,Recipes,MOVE,"recipes, categories, ingredients, allergens, favorites, reviews",Move to Recipes MVC controller/model
+wb/api/challenges/list.php,php_api,Anti-waste challenges API,Anti_Gaspillage,MOVE,"challenges, user_challenges",Move to Anti_Gaspillage with local participant identity
+wb/api/gemini-proxy.php,php_api,Server-side Gemini proxy,Chatbot_Nour,REWRITE,"users, GeminiService, GeminiPrompt",Remove users table lookup; keep Gemini API key server-side in Chatbot_Nour
+wb/api/ingredients/list.php,php_api,Recipes/ingredients/categories API,Recipes,MOVE,"recipes, categories, ingredients, allergens, favorites, reviews",Move to Recipes MVC controller/model
+wb/api/inventory/items.php,php_api,Inventory CRUD API,Inventory,REWRITE,"user_inventory, ingredients",Remove JOIN to ingredients table; store local ingredient snapshot fields
+wb/api/inventory/match.php,php_api,Pantry-to-recipe matching API,Inventory,REWRITE,"user_inventory, recipes, recipe_ingredients, ingredients",Remove cross-DB queries to recipes/ingredients; match against local recipe snapshot/catalog or local rules
+wb/api/meal-planner/plan.php,php_api,Meal plan CRUD API,Meal_Planner,REWRITE,"meal_plans, meal_plan_items, recipes, categories",Remove JOIN to recipes/categories; store recipe snapshot in meal_plan_items
+wb/api/notifications/list.php,php_api,User notifications API,Users,MOVE,notifications,Owned by Users
+wb/api/products/list.php,php_api,Local products & producers API,Products,MOVE,"local_products, producers",Move to Products
+wb/api/products/seasonal.php,php_api,Seasonal products API,Products,REWRITE,"seasonal_products, recipes",Remove JOIN to recipes; use local recommended_recipe snapshot text
+wb/api/recipes/compare.php,php_api,Recipes/ingredients/categories API,Recipes,MOVE,"recipes, categories, ingredients, allergens, favorites, reviews",Move to Recipes MVC controller/model
+wb/api/recipes/detail.php,php_api,Recipes/ingredients/categories API,Recipes,REWRITE,"recipes, categories, ingredients, allergens, favorites, reviews",Remove JOINs to users table; use local author/reviewer snapshot fields
+wb/api/recipes/favorite.php,php_api,Recipes/ingredients/categories API,Recipes,MOVE,"recipes, categories, ingredients, allergens, favorites, reviews",Move to Recipes MVC controller/model
+wb/api/recipes/list.php,php_api,Recipes/ingredients/categories API,Recipes,REWRITE,"recipes, categories, ingredients, allergens, favorites, reviews",Remove JOINs to users table; use local author/reviewer snapshot fields
+wb/api/recipes/manage.php,php_api,Recipes/ingredients/categories API,Recipes,MOVE,"recipes, categories, ingredients, allergens, favorites, reviews",Move to Recipes MVC controller/model
+wb/api/recipes/review.php,php_api,Recipes/ingredients/categories API,Recipes,MOVE,"recipes, categories, ingredients, allergens, favorites, reviews",Move to Recipes MVC controller/model
+wb/api/recipes/search-nl.php,php_api,Recipes/ingredients/categories API,Recipes,MOVE,"recipes, categories, ingredients, allergens, favorites, reviews",Move to Recipes MVC controller/model
+wb/api/recipes/substitutions.php,php_api,Recipes/ingredients/categories API,Recipes,MOVE,"recipes, categories, ingredients, allergens, favorites, reviews",Move to Recipes MVC controller/model
+wb/api/shopping-list/generate.php,php_api,Shopping list API,Meal_Planner,REWRITE,"shopping_lists, shopping_list_items, meal_plans, meal_plan_items, recipes, recipe_ingredients, ingredients, user_inventory",Remove queries to recipes/ingredients/user_inventory; use local meal_plan snapshots
+wb/api/shopping-list/items.php,php_api,Shopping list API,Meal_Planner,REWRITE,"shopping_lists, shopping_list_items, meal_plans, meal_plan_items, recipes, recipe_ingredients, ingredients, user_inventory",Remove queries to recipes/ingredients/user_inventory; use local meal_plan snapshots
+wb/api/sync/bootstrap.php,php_api,Cross-module bootstrap sync dumping 16 tables to client,None (Obsolete),EXCLUDE_FROM_APP,16 tables across all apps,Forbidden cross-app sync; remove and replace with app-local endpoints
+wb/api/waste/offers.php,php_api,Waste offers API,Anti_Gaspillage,REWRITE,"waste_offers, users",Remove JOIN to users; store merchant_name/contact locally
+wb/api/waste/reserve.php,php_api,Waste reservation API,Anti_Gaspillage,REWRITE,"waste_offers, waste_reservations, notifications",Remove INSERT into notifications (Users); use local reservation confirmation
+wb/app/.htaccess,config,Apache .htaccess,All_Apps,COPY_LOCAL,None,Copy locally as needed
+wb/app/Core/Auth.php,php_core,"Auth & RBAC service (uses users, roles, user_preferences, password_reset_tokens, audit_logs)",Users (full) / Others (local lightweight auth if needed),SPLIT,"Database, Session, Validator, Env",Users keeps full Auth; other apps get minimal local session/auth model
+wb/app/Core/Csrf.php,php_core,Core utility Csrf.php,All_Apps,COPY_LOCAL,config/*,Copy locally into each app's config/ or models/ base
+wb/app/Core/Database.php,php_core,Core utility Database.php,All_Apps,COPY_LOCAL,config/*,Copy locally into each app's config/ or models/ base
+wb/app/Core/Env.php,php_core,Core utility Env.php,All_Apps,COPY_LOCAL,config/*,Copy locally into each app's config/ or models/ base
+wb/app/Core/Response.php,php_core,Core utility Response.php,All_Apps,COPY_LOCAL,config/*,Copy locally into each app's config/ or models/ base
+wb/app/Core/Session.php,php_core,Core utility Session.php,All_Apps,COPY_LOCAL,config/*,Copy locally into each app's config/ or models/ base
+wb/app/Core/Validator.php,php_core,Core utility Validator.php,All_Apps,COPY_LOCAL,config/*,Copy locally into each app's config/ or models/ base
+wb/app/Shared/AI/GeminiPrompt.php,php_shared,Gemini system prompt builder,Chatbot_Nour,MOVE,None,Move to Chatbot_Nour models/
+wb/app/Shared/AI/GeminiService.php,php_shared,Gemini API service + DB context,Chatbot_Nour,REWRITE,"ai_conversations, ai_messages, recipes, ingredients, user_inventory",Remove cross-DB queries to recipes/ingredients/user_inventory; use local Chatbot knowledge/context
+wb/app/Shared/Nutrition/NutritionCalculator.php,php_shared,Nutrition & macro calculator,"Recipes (primary), Inventory/Meal_Planner (copy if needed)",COPY_LOCAL,None,Pure calculation helper; copy locally to apps that compute nutrition
+wb/assets/css/admin.css,css,Stylesheet admin.css,All_Apps,COPY_LOCAL,None,Copy locally to each app; admin.css only if app has admin view
+wb/assets/css/animations.css,css,Stylesheet animations.css,All_Apps,COPY_LOCAL,None,Copy locally to each app; admin.css only if app has admin view
+wb/assets/css/components.css,css,Stylesheet components.css,All_Apps,COPY_LOCAL,None,Copy locally to each app; admin.css only if app has admin view
+wb/assets/css/main.css,css,Stylesheet main.css,All_Apps,COPY_LOCAL,None,Copy locally to each app; admin.css only if app has admin view
+wb/assets/css/print.css,css,Stylesheet print.css,All_Apps,COPY_LOCAL,None,Copy locally to each app; admin.css only if app has admin view
+wb/assets/css/rtl.css,css,Stylesheet rtl.css,All_Apps,COPY_LOCAL,None,Copy locally to each app; admin.css only if app has admin view
+wb/assets/images/nour-avatar.svg,image,Nour AI assistant avatar SVG,Chatbot_Nour,MOVE,None,Owned by Chatbot_Nour
+wb/assets/js/app.js,js_core,Frontend core app.js,All_Apps,REWRITE,"ApiClient, StorageService",Copy locally; rewrite app.js to remove ApiClient.syncFromServer() cross-app sync
+wb/assets/js/components/floating-chat.js,js_component,Floating chat widget JS,Chatbot_Nour,MOVE,GeminiService,Move to Chatbot_Nour
+wb/assets/js/config.js,js_core,Frontend core config.js,All_Apps,COPY_LOCAL,"ApiClient, StorageService",Copy locally; rewrite app.js to remove ApiClient.syncFromServer() cross-app sync
+wb/assets/js/data/demo-challenges.js,js_demo,Frontend fallback demo dataset,Anti_Gaspillage,COPY_LOCAL,None,Keep only in owning app as fallback/sample; never replace DB CRUD
+wb/assets/js/data/demo-ingredients.js,js_demo,Frontend fallback demo dataset,Recipes,COPY_LOCAL,None,Keep only in owning app as fallback/sample; never replace DB CRUD
+wb/assets/js/data/demo-notifications.js,js_demo,Frontend fallback demo dataset,Users,COPY_LOCAL,None,Keep only in owning app as fallback/sample; never replace DB CRUD
+wb/assets/js/data/demo-products.js,js_demo,Frontend fallback demo dataset,Products,COPY_LOCAL,None,Keep only in owning app as fallback/sample; never replace DB CRUD
+wb/assets/js/data/demo-recipes.js,js_demo,Frontend fallback demo dataset,Recipes,COPY_LOCAL,None,Keep only in owning app as fallback/sample; never replace DB CRUD
+wb/assets/js/data/demo-seasonal.js,js_demo,Frontend fallback demo dataset,Products,COPY_LOCAL,None,Keep only in owning app as fallback/sample; never replace DB CRUD
+wb/assets/js/data/demo-substitutions.js,js_demo,Frontend fallback demo dataset,Recipes,COPY_LOCAL,None,Keep only in owning app as fallback/sample; never replace DB CRUD
+wb/assets/js/data/demo-users.js,js_demo,Frontend fallback demo dataset,Users,COPY_LOCAL,None,Keep only in owning app as fallback/sample; never replace DB CRUD
+wb/assets/js/data/demo-waste-offers.js,js_demo,Frontend fallback demo dataset,Anti_Gaspillage,COPY_LOCAL,None,Keep only in owning app as fallback/sample; never replace DB CRUD
+wb/assets/js/i18n.js,js_core,Frontend core i18n.js,All_Apps,COPY_LOCAL,"ApiClient, StorageService",Copy locally; rewrite app.js to remove ApiClient.syncFromServer() cross-app sync
+wb/assets/js/pages/admin.js,js_page,Page JS admin.js,SPLIT (Users/Recipes/Products/Anti_Gaspillage),SPLIT,Services,Split admin JS handlers by owning app
+wb/assets/js/pages/ai-assistant.js,js_page,Page JS ai-assistant.js,Chatbot_Nour,MOVE,Services,Chatbot Nour page controller
+wb/assets/js/pages/contact.js,js_page,Page JS contact.js,Shared_Static,COPY_LOCAL,Services,Copy if contact page included
+wb/assets/js/pages/dashboard.js,js_page,Page JS dashboard.js,SPLIT (Users/Recipes/Meal_Planner/Anti_Gaspillage),SPLIT,Services,Split dashboard JS handlers by owning app
+wb/assets/js/pages/home.js,js_page,Page JS home.js,Recipes / All_Apps,COPY_LOCAL,Services,Adapt home JS per app
+wb/assets/js/pages/inventory.js,js_page,Page JS inventory.js,Inventory,REWRITE,Services,Remove DEMO_INGREDIENTS cross-dependency; use local inventory API
+wb/assets/js/pages/meal-planner.js,js_page,Page JS meal-planner.js,Meal_Planner,REWRITE,Services,Use local meal-planner recipe snapshots
+wb/assets/js/pages/products.js,js_page,Page JS products.js,Products,MOVE,Services,Products catalog & seasonal calendar controller
+wb/assets/js/pages/recipe-detail.js,js_page,Page JS recipe-detail.js,Recipes,MOVE,Services,Recipe detail page controller
+wb/assets/js/pages/recipes.js,js_page,Page JS recipes.js,Recipes,MOVE,Services,Recipes list page controller
+wb/assets/js/pages/waste.js,js_page,Page JS waste.js,Anti_Gaspillage,MOVE,Services,Waste offers & challenges controller
+wb/assets/js/services/ApiClient.js,js_service,Frontend service ApiClient.js,All_Apps,REWRITE,ApiClient,Remove syncFromServer() calling api/sync/bootstrap.php
+wb/assets/js/services/AuthService.js,js_service,Frontend service AuthService.js,Users,MOVE,ApiClient,Users auth service; strip DEMO_USERS fallback or keep local
+wb/assets/js/services/GeminiService.js,js_service,Frontend service GeminiService.js,Chatbot_Nour,MOVE,ApiClient,Chatbot Nour Gemini client service
+wb/assets/js/services/InventoryService.js,js_service,Frontend service InventoryService.js,Inventory,REWRITE,ApiClient,Remove dependency on DEMO_RECIPES/DEMO_SUBSTITUTIONS
+wb/assets/js/services/MealPlanService.js,js_service,Frontend service MealPlanService.js,Meal_Planner,REWRITE,ApiClient,Remove runtime dependency on RecipeService/InventoryService
+wb/assets/js/services/NotificationService.js,js_service,Frontend service NotificationService.js,Users,MOVE,ApiClient,Users notification service
+wb/assets/js/services/NutritionService.js,js_service,Frontend service NutritionService.js,Recipes (primary) / Inventory / Meal_Planner,COPY_LOCAL,ApiClient,Copy locally where nutrition calculation is needed
+wb/assets/js/services/ProductService.js,js_service,Frontend service ProductService.js,Products,REWRITE,ApiClient,Point to Products local API instead of api/admin/catalog.php
+wb/assets/js/services/RecipeService.js,js_service,Frontend service RecipeService.js,Recipes,MOVE,ApiClient,Recipes service
+wb/assets/js/services/ReviewService.js,js_service,Frontend service ReviewService.js,Recipes,REWRITE,ApiClient,Remove api/admin/moderation.php call or keep moderation in Users
+wb/assets/js/services/StorageService.js,js_service,Frontend service StorageService.js,All_Apps,REWRITE,ApiClient,Strip demo datasets belonging to other apps
+wb/assets/js/services/WasteService.js,js_service,Frontend service WasteService.js,Anti_Gaspillage,MOVE,ApiClient,Anti_Gaspillage waste offers & reservations service
+wb/assets/translations/ar.js,js_i18n,Translation dictionary ar.js,All_Apps,COPY_LOCAL,i18n.js,Copy locally to each app for FR/EN/AR support
+wb/assets/translations/en.js,js_i18n,Translation dictionary en.js,All_Apps,COPY_LOCAL,i18n.js,Copy locally to each app for FR/EN/AR support
+wb/assets/translations/fr.js,js_i18n,Translation dictionary fr.js,All_Apps,COPY_LOCAL,i18n.js,Copy locally to each app for FR/EN/AR support
+wb/config/.htaccess,config,App/Database PHP configuration,All_Apps,COPY_LOCAL,Env,Copy and adapt per app with dedicated DB name
+wb/config/app.php,config,App/Database PHP configuration,All_Apps,COPY_LOCAL,Env,Copy and adapt per app with dedicated DB name
+wb/config/database.php,config,App/Database PHP configuration,All_Apps,COPY_LOCAL,Env,Copy and adapt per app with dedicated DB name
+wb/contact.php,php_entrypoint,Contact page,Shared_Static,COPY_LOCAL,"includes/*, views/FrontOffice/contact.php",Copy locally if app needs contact page
+wb/dashboard.php,php_entrypoint,User dashboard,SPLIT (Users/Recipes/Meal_Planner/Anti_Gaspillage),SPLIT,"includes/*, views/FrontOffice/dashboard.php",Split dashboard widgets by owning app
+wb/database/.htaccess,config,Protect database directory,All_Apps,COPY_LOCAL,None,Copy to each app
+wb/database/nutritunsi.sql,sql,Combined 29-table schema/seed SQL,Original_Source,SPLIT,All 29 tables,Split into 7 independent schema.sql and seed.sql files
+wb/database/schema.sql,sql,Combined 29-table schema/seed SQL,Original_Source,SPLIT,All 29 tables,Split into 7 independent schema.sql and seed.sql files
+wb/database/seeds.sql,sql,Combined 29-table schema/seed SQL,Original_Source,SPLIT,All 29 tables,Split into 7 independent schema.sql and seed.sql files
+wb/docs/.htaccess,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Keep in original-source; create app-specific docs in each app
+wb/docs/api-endpoints.md,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Keep in original-source; create app-specific docs in each app
+wb/docs/backend-architecture.md,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Keep in original-source; create app-specific docs in each app
+wb/docs/backend-audit.md,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Keep in original-source; create app-specific docs in each app
+wb/docs/database-relationships.md,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Keep in original-source; create app-specific docs in each app
+wb/docs/database.md,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Keep in original-source; create app-specific docs in each app
+wb/docs/gemini-integration.md,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Keep in original-source; create app-specific docs in each app
+wb/docs/installation.md,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Keep in original-source; create app-specific docs in each app
+wb/docs/security.md,doc,Original project documentation,Original_Source,KEEP_ORIGINAL,None,Keep in original-source; create app-specific docs in each app
+wb/includes/.htaccess,config,Protect includes directory,All_Apps,COPY_LOCAL,None,Copy if includes/ or views/partials/ used
+wb/includes/auth-modal.php,php_include,Global login/register modal,Users (primary) / local if needed,REWRITE,AuthService,Keep in Users; adapt or remove in apps without user registration
+wb/includes/floating-chat.php,php_include,Floating Nour chat widget,Chatbot_Nour,MOVE,"floating-chat.js, nour-avatar.svg",Owned by Chatbot_Nour
+wb/includes/footer.php,php_include,Global footer with cross-app links & floating-chat,All_Apps,REWRITE,floating-chat.php,Rewrite per app to remove links to other 6 apps and cross-app chat
+wb/includes/header.php,php_include,"Global HTML head, loads ALL demo-*.js and ALL services/*.js",All_Apps,REWRITE,"app/Core/*, all CSS/JS","Rewrite per app to load ONLY that app's CSS, JS, models/views"
+wb/includes/navbar.php,php_include,Global navbar linking all 7 modules,All_Apps,REWRITE,None,Rewrite per app with app-local navigation only
+wb/index.php,php_entrypoint,Landing/home page,All (adapt per app) / Recipes,COPY_LOCAL,"includes/*, views/FrontOffice/index.php",Each standalone app gets its own entry index.php
+wb/inventory.php,php_entrypoint,Pantry/fridge inventory page,Inventory,MOVE,"includes/*, views/FrontOffice/inventory.php",Primary entry for Inventory app
+wb/login.php,php_entrypoint,Login page,Users,MOVE,"includes/*, views/FrontOffice/login.php",Local auth in Users; other apps use local login if needed
+wb/meal-planner.php,php_entrypoint,Weekly meal planner page,Meal_Planner,MOVE,"includes/*, views/FrontOffice/meal-planner.php",Primary entry for Meal_Planner app
+wb/privacy.php,php_entrypoint,Privacy policy page,Shared_Static,COPY_LOCAL,"includes/*, views/FrontOffice/privacy.php",Copy locally if app needs privacy page
+wb/products.php,php_entrypoint,Tunisian local products page,Products,MOVE,"includes/*, views/FrontOffice/products.php",Primary entry for Products app
+wb/public/api/gemini-proxy.php,php_api,Legacy alias to api/gemini-proxy.php,Chatbot_Nour,EXCLUDE_FROM_APP,api/gemini-proxy.php,Duplicate alias; retain single secure endpoint in Chatbot_Nour
+wb/recipe-detail.php,php_entrypoint,Recipe detail page,Recipes,MOVE,"includes/*, views/FrontOffice/recipe-detail.php","Recipe details, reviews, substitutions"
+wb/recipes.php,php_entrypoint,Recipes catalog page,Recipes,MOVE,"includes/*, views/FrontOffice/recipes.php",Primary entry for Recipes app
+wb/register.php,php_entrypoint,Registration page,Users,MOVE,"includes/*, views/FrontOffice/register.php",Users account registration
+wb/storage/.htaccess,storage,Runtime storage placeholder,All_Apps,COPY_LOCAL,None,Create local storage dirs per app
+wb/storage/exports/.gitkeep,storage,Runtime storage placeholder,All_Apps,COPY_LOCAL,None,Create local storage dirs per app
+wb/storage/sessions/.gitkeep,storage,Runtime storage placeholder,All_Apps,COPY_LOCAL,None,Create local storage dirs per app
+wb/storage/uploads/.gitkeep,storage,Runtime storage placeholder,All_Apps,COPY_LOCAL,None,Create local storage dirs per app
+wb/terms.php,php_entrypoint,Terms of service page,Shared_Static,COPY_LOCAL,"includes/*, views/FrontOffice/terms.php",Copy locally if app needs terms page
+wb/tests/.htaccess,test,Test file .htaccess,Original_Source,SPLIT,Backend/Services/i18n,Adapt tests into each app's tests/ folder
+wb/tests/backend-test.php,test,Test file backend-test.php,Original_Source,SPLIT,Backend/Services/i18n,Adapt tests into each app's tests/ folder
+wb/tests/test-i18n-dom.js,test,Test file test-i18n-dom.js,Original_Source,SPLIT,Backend/Services/i18n,Adapt tests into each app's tests/ folder
+wb/tests/test-i18n.js,test,Test file test-i18n.js,Original_Source,SPLIT,Backend/Services/i18n,Adapt tests into each app's tests/ folder
+wb/tests/test-services.js,test,Test file test-services.js,Original_Source,SPLIT,Backend/Services/i18n,Adapt tests into each app's tests/ folder
+wb/views/.htaccess,config,Protect views directory,All_Apps,COPY_LOCAL,None,Copy to each app views/
+wb/views/BackOffice/admin.php,php_view,"Combined admin view (users, recipes, products, waste, moderation)",SPLIT (Users/Recipes/Products/Anti_Gaspillage),SPLIT,admin.js,Split admin panels into owning apps' views/
+wb/views/FrontOffice/404.php,php_view,Copy locally to each app,Shared_Static,COPY_LOCAL,Corresponding page JS,Copy locally to each app
+wb/views/FrontOffice/about.php,php_view,Copy if needed,Shared_Static,COPY_LOCAL,Corresponding page JS,Copy if needed
+wb/views/FrontOffice/ai-assistant.php,php_view,Nour AI assistant view,Chatbot_Nour,MOVE,Corresponding page JS,Nour AI assistant view
+wb/views/FrontOffice/contact.php,php_view,Copy if needed,Shared_Static,COPY_LOCAL,Corresponding page JS,Copy if needed
+wb/views/FrontOffice/dashboard.php,php_view,Combined user dashboard view,SPLIT (Users/Recipes/Meal_Planner/Anti_Gaspillage),SPLIT,dashboard.js,Split dashboard sections into owning apps
+wb/views/FrontOffice/index.php,php_view,Adapt home/landing view per app,All_Apps,COPY_LOCAL,Corresponding page JS,Adapt home/landing view per app
+wb/views/FrontOffice/inventory.php,php_view,Inventory pantry view,Inventory,MOVE,Corresponding page JS,Inventory pantry view
+wb/views/FrontOffice/login.php,php_view,User login form,Users,MOVE,Corresponding page JS,User login form
+wb/views/FrontOffice/meal-planner.php,php_view,Meal planner & shopping list view,Meal_Planner,MOVE,Corresponding page JS,Meal planner & shopping list view
+wb/views/FrontOffice/privacy.php,php_view,Copy if needed,Shared_Static,COPY_LOCAL,Corresponding page JS,Copy if needed
+wb/views/FrontOffice/products.php,php_view,Local & seasonal products view,Products,MOVE,Corresponding page JS,Local & seasonal products view
+wb/views/FrontOffice/recipe-detail.php,php_view,Recipe detail view,Recipes,MOVE,Corresponding page JS,Recipe detail view
+wb/views/FrontOffice/recipes.php,php_view,Recipes catalog view,Recipes,MOVE,Corresponding page JS,Recipes catalog view
+wb/views/FrontOffice/register.php,php_view,User registration form,Users,MOVE,Corresponding page JS,User registration form
+wb/views/FrontOffice/terms.php,php_view,Copy if needed,Shared_Static,COPY_LOCAL,Corresponding page JS,Copy if needed
+wb/views/FrontOffice/waste.php,php_view,Waste offers & challenges view,Anti_Gaspillage,MOVE,Corresponding page JS,Waste offers & challenges view
+wb/waste.php,php_entrypoint,Anti-gaspillage offers & challenges page,Anti_Gaspillage,MOVE,"includes/*, views/FrontOffice/waste.php",Primary entry for Anti_Gaspillage app

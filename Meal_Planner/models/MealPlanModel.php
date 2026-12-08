@@ -1,0 +1,81 @@
+<?php
+namespace App\Models;
+
+use App\Core\Database;
+use PDO;
+
+class MealPlanModel {
+    private PDO $db;
+
+    public function __construct() {
+        $this->db = Database::getInstance();
+    }
+
+    public function getActivePlan(int $userId = 2): array {
+        $stmt = $this->db->prepare("SELECT * FROM meal_plans WHERE user_id = ? ORDER BY id DESC LIMIT 1");
+        $stmt->execute([$userId]);
+        $plan = $stmt->fetch();
+        if (!$plan) {
+            return ['plan' => null, 'items' => []];
+        }
+        $itStmt = $this->db->prepare("SELECT * FROM meal_plan_items WHERE meal_plan_id = ? ORDER BY FIELD(day_of_week,'monday','tuesday','wednesday','thursday','friday','saturday','sunday'), FIELD(meal_slot,'breakfast','lunch','dinner','snack')");
+        $itStmt->execute([$plan['id']]);
+        return ['plan' => $plan, 'items' => $itStmt->fetchAll()];
+    }
+
+    public function addMealItem(int $planId, string $day, string $slot, string $title, int $calories, string $notes = ''): int {
+        $snapshot = json_encode(['title' => $title, 'calories' => $calories], JSON_UNESCAPED_UNICODE);
+        $stmt = $this->db->prepare("
+            INSERT INTO meal_plan_items (meal_plan_id, day_of_week, meal_slot, recipe_ref, recipe_snapshot_json, custom_meal_title, calories, notes)
+            VALUES (?, ?, ?, NULL, ?, ?, ?, ?)
+        ");
+        $stmt->execute([$planId, $day, $slot, $snapshot, $title, $calories, $notes]);
+        return (int)$this->db->lastInsertId();
+    }
+
+    public function deleteMealItem(int $id): bool {
+        $stmt = $this->db->prepare("DELETE FROM meal_plan_items WHERE id = ?");
+        return $stmt->execute([$id]);
+    }
+
+    public function getShoppingList(int $userId = 2): array {
+        $stmt = $this->db->prepare("SELECT * FROM shopping_lists WHERE user_id = ? ORDER BY id DESC LIMIT 1");
+        $stmt->execute([$userId]);
+        $list = $stmt->fetch();
+        if (!$list) {
+            return ['list' => null, 'items' => []];
+        }
+        $it = $this->db->prepare("SELECT * FROM shopping_list_items WHERE shopping_list_id = ? ORDER BY is_checked ASC, id DESC");
+        $it->execute([$list['id']]);
+        return ['list' => $list, 'items' => $it->fetchAll()];
+    }
+
+    public function addShoppingItem(int $userId, string $name, float $qty = 1, string $unit = 'unit'): int {
+        $sl = $this->getShoppingList($userId);
+        if (!$sl['list']) {
+            $insList = $this->db->prepare("INSERT INTO shopping_lists (user_id, title) VALUES (?, 'Ma Liste de Courses')");
+            $insList->execute([$userId]);
+            $listId = (int)$this->db->lastInsertId();
+        } else {
+            $listId = (int)$sl['list']['id'];
+        }
+        $stmt = $this->db->prepare("INSERT INTO shopping_list_items (shopping_list_id, ingredient_ref, item_name, quantity, unit, category) VALUES (?, NULL, ?, ?, ?, 'general')");
+        $stmt->execute([$listId, $name, $qty, $unit]);
+        return (int)$this->db->lastInsertId();
+    }
+
+    public function toggleShoppingItem(int $id): void {
+        $this->db->prepare("UPDATE shopping_list_items SET is_checked = NOT is_checked WHERE id = ?")->execute([$id]);
+    }
+
+    public function generateFromPlan(int $userId = 2): int {
+        $active = $this->getActivePlan($userId);
+        $count = 0;
+        foreach ($active['items'] as $item) {
+            $title = $item['custom_meal_title'] ?: 'Ingrédients repas';
+            $this->addShoppingItem($userId, "Ingrédients : " . $title, 1, 'lot');
+            $count++;
+        }
+        return $count;
+    }
+}
