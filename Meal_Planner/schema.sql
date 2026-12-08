@@ -21,7 +21,7 @@ CREATE TABLE meal_plans (
     end_date DATE NOT NULL,
     total_budget_dt DECIMAL(8, 2) NOT NULL DEFAULT 0.00,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_mp_user (user_id),
     INDEX idx_mp_dates (start_date, end_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -37,7 +37,7 @@ CREATE TABLE meal_plan_items (
     calories INT UNSIGNED NOT NULL DEFAULT 0,
     notes TEXT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_mpi_plan FOREIGN KEY (meal_plan_id) REFERENCES meal_plans(id) ON UPDATE CASCADE ON DELETE CASCADE
+    CONSTRAINT fk_mpi_plan FOREIGN KEY (meal_plan_id) REFERENCES meal_plans(id) ON UPDATE CASCADE ON DELETE CASCADE,
     UNIQUE KEY uk_plan_day_slot (meal_plan_id, day_of_week, meal_slot),
     INDEX idx_mpi_plan (meal_plan_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -49,7 +49,7 @@ CREATE TABLE shopping_lists (
     title VARCHAR(150) NOT NULL DEFAULT 'Ma Liste de Courses',
     is_completed BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_sl_plan FOREIGN KEY (meal_plan_id) REFERENCES meal_plans(id) ON UPDATE CASCADE ON DELETE SET NULL,
     INDEX idx_sl_user (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -66,6 +66,6 @@ CREATE TABLE shopping_list_items (
     is_purchased BOOLEAN NOT NULL DEFAULT FALSE,
     in_pantry_deducted BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_sli_list FOREIGN KEY (shopping_list_id) REFERENCES shopping_lists(id) ON UPDATE CASCADE ON DELETE CASCADE
+    CONSTRAINT fk_sli_list FOREIGN KEY (shopping_list_id) REFERENCES shopping_lists(id) ON UPDATE CASCADE ON DELETE CASCADE,
     INDEX idx_sli_list (shopping_list_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -17,7 +17,7 @@ CREATE TABLE ai_conversations (
     session_id VARCHAR(128) NOT NULL, -- Client session identifier
     title VARCHAR(150) NOT NULL DEFAULT 'Discussion avec Nour',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_aic_user (user_id),
     INDEX idx_aic_session (session_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

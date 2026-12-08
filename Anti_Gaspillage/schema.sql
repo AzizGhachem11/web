@@ -32,7 +32,7 @@ CREATE TABLE waste_offers (
     description TEXT NULL,
     status ENUM('available', 'sold_out', 'expired', 'cancelled') NOT NULL DEFAULT 'available',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_wo_status (status),
     INDEX idx_wo_city (city)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -49,8 +49,8 @@ CREATE TABLE waste_reservations (
     status ENUM('confirmed', 'collected', 'cancelled') NOT NULL DEFAULT 'confirmed',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_wr_offer FOREIGN KEY (offer_id) REFERENCES waste_offers(id) ON UPDATE CASCADE ON DELETE RESTRICT
-    INDEX idx_wr_user (user_id),
+    CONSTRAINT fk_wr_offer FOREIGN KEY (offer_id) REFERENCES waste_offers(id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    INDEX idx_wr_user (user_ref),
     INDEX idx_wr_offer (offer_id),
     INDEX idx_wr_code (reservation_code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -82,8 +82,8 @@ CREATE TABLE user_challenges (
     completed_at DATETIME NULL,
     points_earned INT UNSIGNED NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_uc_challenge FOREIGN KEY (challenge_id) REFERENCES challenges(id) ON UPDATE CASCADE ON DELETE CASCADE,
     UNIQUE KEY uk_user_challenge (user_ref, challenge_id),
-    INDEX idx_uc_user (user_id)
+    INDEX idx_uc_user (user_ref)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

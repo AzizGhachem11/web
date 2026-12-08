@@ -24,7 +24,7 @@ CREATE TABLE producers (
     email VARCHAR(191) NULL,
     is_certified_organic BOOLEAN NOT NULL DEFAULT FALSE,
     avatar_url VARCHAR(500) NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_producers_region (region)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -57,7 +57,7 @@ CREATE TABLE seasonal_products (
     harvest_region VARCHAR(150) NOT NULL,
     season ENUM('winter', 'spring', 'summer', 'autumn') NOT NULL,
     eco_tip TEXT NULL,
-    recommended_recipe_title VARCHAR(200) NULL
+    recommended_recipe_title VARCHAR(200) NULL,
     INDEX idx_sp_month (month_number),
     INDEX idx_sp_category (category)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -28,6 +28,11 @@ class MealPlanModel {
         $stmt = $this->db->prepare("
             INSERT INTO meal_plan_items (meal_plan_id, day_of_week, meal_slot, recipe_ref, recipe_snapshot_json, custom_meal_title, calories, notes)
             VALUES (?, ?, ?, NULL, ?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE
+                recipe_snapshot_json = VALUES(recipe_snapshot_json),
+                custom_meal_title = VALUES(custom_meal_title),
+                calories = VALUES(calories),
+                notes = VALUES(notes)
         ");
         $stmt->execute([$planId, $day, $slot, $snapshot, $title, $calories, $notes]);
         return (int)$this->db->lastInsertId();
@@ -45,7 +50,7 @@ class MealPlanModel {
         if (!$list) {
             return ['list' => null, 'items' => []];
         }
-        $it = $this->db->prepare("SELECT * FROM shopping_list_items WHERE shopping_list_id = ? ORDER BY is_checked ASC, id DESC");
+        $it = $this->db->prepare("SELECT * FROM shopping_list_items WHERE shopping_list_id = ? ORDER BY is_purchased ASC, id DESC");
         $it->execute([$list['id']]);
         return ['list' => $list, 'items' => $it->fetchAll()];
     }
@@ -65,7 +70,7 @@ class MealPlanModel {
     }
 
     public function toggleShoppingItem(int $id): void {
-        $this->db->prepare("UPDATE shopping_list_items SET is_checked = NOT is_checked WHERE id = ?")->execute([$id]);
+        $this->db->prepare("UPDATE shopping_list_items SET is_purchased = NOT is_purchased WHERE id = ?")->execute([$id]);
     }
 
     public function generateFromPlan(int $userId = 2): int {

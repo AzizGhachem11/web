@@ -14,8 +14,8 @@
         <ul style="list-style:none;padding:0;display:grid;gap:0.5rem;">
             <?php foreach ($items as $it): ?>
             <li style="display:flex;align-items:center;gap:0.75rem;padding:0.65rem;background:#F8FAF6;border-radius:8px;">
-                <input type="checkbox" <?php echo $it['is_checked'] ? 'checked' : ''; ?> onchange="toggleShop(<?php echo (int)$it['id']; ?>)">
-                <span style="<?php echo $it['is_checked'] ? 'text-decoration:line-through;opacity:0.6;' : ''; ?>">
+                <input type="checkbox" <?php echo $it['is_purchased'] ? 'checked' : ''; ?> onchange="toggleShop(<?php echo (int)$it['id']; ?>)">
+                <span style="<?php echo $it['is_purchased'] ? 'text-decoration:line-through;opacity:0.6;' : ''; ?>">
                     <?php echo htmlspecialchars($it['item_name'] . ' (' . $it['quantity'] . ' ' . $it['unit'] . ')'); ?>
                 </span>
             </li>

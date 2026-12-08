@@ -29,7 +29,7 @@ class InventoryModel {
             $data['custom_name'],
             (float)($data['quantity'] ?? 1),
             $data['unit'] ?: 'g',
-            $data['expiry_date'] ?: null,
+            !empty($data['expiry_date']) ? $data['expiry_date'] : date('Y-m-d', strtotime('+7 days')),
             $data['category'] ?: 'vegetables'
         ]);
         return (int)$this->db->lastInsertId();

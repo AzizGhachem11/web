@@ -17,9 +17,9 @@ INSERT INTO local_products (id, producer_id, name_fr, name_en, name_ar, category
 (5, 2, 'Eau Florale de Fleur d\'Oranger (Zahr)', 'Pure Bitter Orange Blossom Water', 'ماء زهر أصيل مقطر نابل', 'artisanal', 8.50, 'flacon 250ml', 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80', 'Distillation traditionnelle à la vapeur d\'eau de bigaradiers du Cap Bon.', 'Apaisant digestif et aromate raffiné pour tisanes et desserts équilibrés.', TRUE),
 (6, 1, 'Miel Sauvage de Romarin & Thym de Siliana', 'Wild Rosemary & Thyme Mountain Honey', 'عسل جبلي حر إكليل وزعتر سليانة', 'honey', 32.00, 'pot 500g', 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80', 'Butiné par les abeilles indigènes dans le maquis préservé de la dorsale tunisienne.', 'Puissant antiseptique naturel et tonifiant immunitaire.', TRUE);
 
-INSERT INTO seasonal_products (month_number, category, name_fr, name_en, name_ar, harvest_region, season, eco_tip, recommended_recipe_id) VALUES
-(1, 'vegetables', 'Artichaut violet (Garnina)', 'Purple Artichoke', 'قنارية خرشوف', 'Ariana & Tebourba', 'winter', 'Consommez les feuilles en infusion dépurative du foie.', 1),
+INSERT INTO seasonal_products (month_number, category, name_fr, name_en, name_ar, harvest_region, season, eco_tip, recommended_recipe_title) VALUES
+(1, 'vegetables', 'Artichaut violet (Garnina)', 'Purple Artichoke', 'قنارية خرشوف', 'Ariana & Tebourba', 'winter', 'Consommez les feuilles en infusion dépurative du foie.', 'Couscous complet au poisson'),
 (1, 'fruits', 'Oranges Maltaises AOP', 'Maltese Blood Oranges', 'برتقال مالطي نابل', 'Cap Bon', 'winter', 'Utilisez les zestes séchés pour parfumer vos tisanes.', NULL),
 (1, 'seafood', 'Poulpe de roche de Kerkennah', 'Rock Octopus', 'قرنيط قرقنة', 'Îles Kerkennah', 'winter', 'Pêche durable au gargoulette respectueuse des fonds marins.', NULL),
-(6, 'fruits', 'Pastèque de Sidi Bouzid', 'Sidi Bouzid Watermelon', 'دلاّع سيدي بوزيد', 'Sidi Bouzid', 'summer', 'Conservez l\'écorce blanche pour en faire une confiture anti-gaspi.', 4),
-(10, 'fruits', 'Grenade de Gabès AOP', 'Gabes Pomegranate', 'رمان قابس', 'Gabès', 'autumn', 'Les graines apportent du croquant dans vos salades de saison.', 4);
+(6, 'fruits', 'Pastèque de Sidi Bouzid', 'Sidi Bouzid Watermelon', 'دلاّع سيدي بوزيد', 'Sidi Bouzid', 'summer', 'Conservez l\'écorce blanche pour en faire une confiture anti-gaspi.', 'Salade Tunisienne croquante'),
+(10, 'fruits', 'Grenade de Gabès AOP', 'Gabes Pomegranate', 'رمان قابس', 'Gabès', 'autumn', 'Les graines apportent du croquant dans vos salades de saison.', 'Salade Tunisienne croquante');

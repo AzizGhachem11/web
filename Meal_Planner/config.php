@@ -15,7 +15,7 @@ class Env {
             $line = trim($line);
             if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) continue;
             [$k, $v] = array_map('trim', explode('=', $line, 2));
-            $v = trim($v, ""'");
+            $v = trim($v, "\"' ");
             self::$vars[$k] = $v;
             $_ENV[$k] = $v;
         }

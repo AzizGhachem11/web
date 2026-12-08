@@ -12,10 +12,10 @@ class ProductModel {
     }
 
     public function listProducts(string $region = ''): array {
-        $sql = "SELECT lp.*, p.business_name AS producer_name, p.region, p.city, p.is_bio_certified
+        $sql = "SELECT lp.*, p.business_name AS producer_name, p.region, p.city, p.is_certified_organic
                 FROM local_products lp
                 JOIN producers p ON lp.producer_id = p.id
-                WHERE lp.is_available = 1";
+                WHERE lp.in_stock = 1";
         $params = [];
         if ($region !== '') {
             $sql .= " AND p.region LIKE ?";
@@ -36,21 +36,23 @@ class ProductModel {
     }
 
     public function addProduct(array $data): int {
+        $allowedCategories = ['oils', 'spices', 'cereals', 'fruits', 'honey', 'artisanal', 'other'];
+        $category = in_array($data['category'] ?? '', $allowedCategories, true) ? $data['category'] : 'other';
+        $title = $data['title_fr'] ?? ($data['name_fr'] ?? '');
         $stmt = $this->db->prepare("
-            INSERT INTO local_products (producer_id, title_fr, title_en, title_ar, category, origin_region, price_dt, unit_label, is_bio, is_available, description_fr)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+            INSERT INTO local_products (producer_id, name_fr, name_en, name_ar, category, price_dt, unit, image_url, terroir_description, in_stock)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
         ");
         $stmt->execute([
             (int)($data['producer_id'] ?? 1),
-            $data['title_fr'],
-            $data['title_en'] ?: $data['title_fr'],
-            $data['title_ar'] ?: $data['title_fr'],
-            $data['category'] ?: 'terroir',
-            $data['origin_region'] ?: 'Tunisie',
+            $title,
+            ($data['title_en'] ?? '') ?: $title,
+            ($data['title_ar'] ?? '') ?: $title,
+            $category,
             (float)($data['price_dt'] ?? 10.0),
-            $data['unit_label'] ?: '1kg',
-            !empty($data['is_bio']) ? 1 : 0,
-            $data['description_fr'] ?: ''
+            ($data['unit_label'] ?? '') ?: ($data['unit'] ?? '1kg'),
+            ($data['image_url'] ?? '') ?: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80',
+            ($data['description_fr'] ?? '') ?: ''
         ]);
         return (int)$this->db->lastInsertId();
     }

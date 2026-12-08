@@ -36,7 +36,7 @@ class WasteModel {
             $code = 'NT-' . strtoupper(bin2hex(random_bytes(3)));
             $total = (float)$offer['discounted_price_dt'] * $qty;
             $ins = $this->db->prepare("
-                INSERT INTO waste_reservations (offer_id, user_ref, customer_name, customer_email, quantity_reserved, total_price_dt, reservation_code, status)
+                INSERT INTO waste_reservations (offer_id, user_ref, customer_name, customer_email, quantity, total_price_dt, reservation_code, status)
                 VALUES (?, 2, ?, ?, ?, ?, ?, 'confirmed')
             ");
             $ins->execute([$offerId, $customerName, $customerEmail, $qty, $total, $code]);
@@ -56,7 +56,7 @@ class WasteModel {
             SELECT r.*, o.title AS offer_title, o.store_name, o.address, o.city
             FROM waste_reservations r
             JOIN waste_offers o ON r.offer_id = o.id
-            ORDER BY r.reserved_at DESC
+            ORDER BY r.created_at DESC
         ")->fetchAll();
     }
 

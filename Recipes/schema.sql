@@ -75,6 +75,7 @@ CREATE TABLE recipes (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     category_id INT UNSIGNED NOT NULL,
     author_id INT UNSIGNED NOT NULL,
+    author_name VARCHAR(150) NOT NULL DEFAULT 'Chef NutriTunsi',
     slug VARCHAR(191) NOT NULL UNIQUE,
     title_fr VARCHAR(255) NOT NULL,
     title_en VARCHAR(255) NOT NULL,
@@ -94,7 +95,7 @@ CREATE TABLE recipes (
     tags_json TEXT NULL, -- Stored tags: ["Oméga-3", "Terroir"]
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_recipes_category FOREIGN KEY (category_id) REFERENCES recipe_categories(id) ON UPDATE CASCADE ON DELETE RESTRICT
+    CONSTRAINT fk_recipes_category FOREIGN KEY (category_id) REFERENCES recipe_categories(id) ON UPDATE CASCADE ON DELETE RESTRICT,
     INDEX idx_recipes_category (category_id),
     INDEX idx_recipes_featured (is_featured),
     INDEX idx_recipes_difficulty (difficulty),
@@ -123,7 +124,7 @@ CREATE TABLE favorites (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id INT UNSIGNED NOT NULL,
     recipe_id INT UNSIGNED NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_fav_recipe FOREIGN KEY (recipe_id) REFERENCES recipes(id) ON UPDATE CASCADE ON DELETE CASCADE,
     UNIQUE KEY uk_user_favorite (user_id, recipe_id),
     INDEX idx_fav_user (user_id),
@@ -139,7 +140,7 @@ CREATE TABLE reviews (
     comment TEXT NULL,
     is_approved BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_rev_recipe FOREIGN KEY (recipe_id) REFERENCES recipes(id) ON UPDATE CASCADE ON DELETE CASCADE
+    CONSTRAINT fk_rev_recipe FOREIGN KEY (recipe_id) REFERENCES recipes(id) ON UPDATE CASCADE ON DELETE CASCADE,
     UNIQUE KEY uk_user_recipe_review (user_id, recipe_id),
     INDEX idx_rev_recipe (recipe_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

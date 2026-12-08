@@ -101,7 +101,14 @@ class UserModel {
     }
 
     public function logAudit(?int $userId, string $action, ?string $entityType, ?int $entityId, string $details): void {
-        $stmt = $this->db->prepare("INSERT INTO audit_logs (user_id, action, entity_type, entity_id, details, ip_address) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$userId, $action, $entityType, $entityId, $details, $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1']);
+        $stmt = $this->db->prepare("INSERT INTO audit_logs (user_id, action, entity_type, entity_id, details_json, ip_address) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->execute([
+            $userId,
+            $action,
+            $entityType ?: 'system',
+            $entityId,
+            json_encode(['message' => $details], JSON_UNESCAPED_UNICODE),
+            $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'
+        ]);
     }
 }

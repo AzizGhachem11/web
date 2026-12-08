@@ -21,7 +21,7 @@
                 <h3>Ingrédients</h3>
                 <ul>
                     <?php foreach ($recipe['ingredients'] as $ing): ?>
-                        <li><?php echo htmlspecialchars($ing['quantity'] . ' ' . $ing['unit'] . ' — ' . $ing['name_fr']); ?></li>
+                        <li><?php echo htmlspecialchars($ing['amount'] . ' ' . $ing['unit'] . ' — ' . $ing['name_fr']); ?></li>
                     <?php endforeach; ?>
                 </ul>
             </div>

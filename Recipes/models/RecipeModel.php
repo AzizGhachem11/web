@@ -100,7 +100,14 @@ class RecipeModel {
     }
 
     public function addReview(int $recipeId, string $reviewerName, int $rating, string $comment, int $userRef = 2): void {
-        $stmt = $this->db->prepare("INSERT INTO reviews (recipe_id, user_id, reviewer_name, rating, comment, is_approved) VALUES (?, ?, ?, ?, ?, 1)");
+        $stmt = $this->db->prepare("
+            INSERT INTO reviews (recipe_id, user_id, reviewer_name, rating, comment, is_approved)
+            VALUES (?, ?, ?, ?, ?, 1)
+            ON DUPLICATE KEY UPDATE
+                reviewer_name = VALUES(reviewer_name),
+                rating = VALUES(rating),
+                comment = VALUES(comment)
+        ");
         $stmt->execute([$recipeId, $userRef, $reviewerName, max(1, min(5, $rating)), $comment]);
         $upd = $this->db->prepare("UPDATE recipes SET reviews_count = (SELECT COUNT(*) FROM reviews WHERE recipe_id = ? AND is_approved = 1), rating = (SELECT COALESCE(AVG(rating), 5) FROM reviews WHERE recipe_id = ? AND is_approved = 1) WHERE id = ?");
         $upd->execute([$recipeId, $recipeId, $recipeId]);
@@ -109,8 +116,8 @@ class RecipeModel {
     public function createRecipe(array $data): int {
         $slug = preg_replace('/[^a-z0-9]+/', '-', strtolower($data['title_fr'])) . '-' . time();
         $stmt = $this->db->prepare("
-            INSERT INTO recipes (category_id, author_id, author_name, slug, title_fr, title_en, title_ar, description_fr, description_en, description_ar, difficulty, prep_time_min, cook_time_min, default_servings, instructions_json, tags_json)
-            VALUES (?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO recipes (category_id, author_id, author_name, slug, title_fr, title_en, title_ar, description_fr, description_en, description_ar, image_url, difficulty, prep_time_min, cook_time_min, default_servings, instructions_json, tags_json)
+            VALUES (?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
         $stmt->execute([
             (int)$data['category_id'],
@@ -122,6 +129,7 @@ class RecipeModel {
             $data['description_fr'],
             $data['description_fr'],
             $data['description_fr'],
+            ($data['image_url'] ?? '') ?: 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=1000&q=80',
             $data['difficulty'] ?: 'easy',
             (int)($data['prep_time_min'] ?? 15),
             (int)($data['cook_time_min'] ?? 20),

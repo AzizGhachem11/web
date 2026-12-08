@@ -6,7 +6,7 @@
         <div class="card" style="padding:1.25rem;">
             <h3><?php echo htmlspecialchars($pr['business_name']); ?></h3>
             <p style="font-size:0.85rem;color:#23834F;font-weight:600;"><?php echo htmlspecialchars($pr['city'] . ', ' . $pr['region']); ?></p>
-            <p style="font-size:0.9rem;color:#52606d;"><?php echo htmlspecialchars($pr['description'] ?? ''); ?></p>
+            <p style="font-size:0.9rem;color:#52606d;"><?php echo htmlspecialchars($pr['bio'] ?? ''); ?></p>
         </div>
         <?php endforeach; ?>
     </div>
